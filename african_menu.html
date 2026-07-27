@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>African Dishes & Natural Juices - ForkFresh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2d8659;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .header .tagline {
+            font-size: 14px;
+            color: #999;
+            font-style: italic;
+        }
+
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: white;
+            border: 2px solid #2d8659;
+            color: #2d8659;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background-color: #2d8659;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+       
+        .dish-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(45, 134, 89, 0.3);
+        }
+
+        
+        .image-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .dish-card:hover .image-container img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #2d8659;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.juice {
+            background-color: #ff9500;
+        }
+
+        .badge.vegan {
+            background-color: #4caf50;
+        }
+
+        
+        .dish-info {
+            padding: 20px;
+        }
+
+        .dish-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+        }
+
+        .dish-description {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            min-height: 35px;
+        }
+
+        .dish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2d8659;
+        }
+
+        .add-btn {
+            background-color: #2d8659;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            background-color: #1f5d3f;
+            box-shadow: 0 5px 15px rgba(45, 134, 89, 0.4);
+        }
+
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d8659;
+            margin-bottom: 30px;
+            margin-top: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #2d8659;
+            border-radius: 2px;
+        }
+
+       
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+            }
+
+            .image-container {
+                height: 180px;
+            }
+
+            .category-tabs {
+                gap: 10px;
+            }
+
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+
+        
+        .cart-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #2d8659;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(45, 134, 89, 0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .cart-floating:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #ff9500;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        
+        footer {
+            background-color: #1a1a1a;
+            color: #ddd;
+            padding: 50px 20px 20px;
+            margin-top: 80px;
+            border-top: 3px solid #2d8659;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #2d8659;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #bbb;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #2d8659;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2d8659;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #2d8659;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #ff9500;
+            transform: translateY(-3px);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .contact-item-icon {
+            color: #2d8659;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: white;
+            font-size: 14px;
+        }
+
+        .newsletter-input::placeholder {
+            color: #888;
+        }
+
+        .newsletter-btn {
+            padding: 12px;
+            background-color: #2d8659;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background-color: #1f5d3f;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #2d8659;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>🍽️ ForkFresh African Menu</h1>
+            <p>Authentic African Dishes & Fresh Natural Juices</p>
+            <p class="tagline">Experience the taste of Africa, delivered to your doorstep</p>
+        </div>
+
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterCategory('all')">All Items</button>
+            <button class="tab-btn" onclick="filterCategory('dishes')">🥘 Dishes</button>
+            <button class="tab-btn" onclick="filterCategory('juices')">🥤 Juices</button>
+        </div>
+
+        
+        <h2 class="section-title">🥘 Traditional African Dishes</h2>
+        <div class="menu-grid" id="dishesGrid">
+           
+        </div>
+
+        
+        <h2 class="section-title">🥤 Fresh Natural Juices</h2>
+        <div class="menu-grid" id="juicesGrid">
+           
+        </div>
+    </div>
+
+   
+    <div class="cart-floating" onclick="viewCart()">
+        🛒
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    
+    <footer>
+        <div class="footer-content">
+           
+            <div class="footer-section">
+                <div class="footer-logo">🍽️ ForkFresh</div>
+                <p>Bringing authentic African cuisine and fresh natural juices to your doorstep. We celebrate the rich culinary heritage of Africa with every dish.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">𝕏</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">▶️</a>
+                </div>
+            </div>
+
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#delivery">Delivery Info</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#returns">Returns Policy</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                    <li><a href="#shipping">Shipping Policy</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="footer-section">
+                <h3>Contact & Newsletter</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-item-icon">📍</span>
+                        <span>Buea, Cameroon</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-icon">📞</span>
+                        <span>+237 XXX XXX XXX</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-icon">✉️</span>
+                        <span>info@forkfresh.com</span>
+                    </div>
+                </div>
+                <h4 style="color: #2d8659; margin-top: 20px; font-size: 14px;">Subscribe to our Newsletter</h4>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button class="newsletter-btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 ForkFresh. All rights reserved. | Bringing Africa to Your Table 🌍</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+                <a href="#sitemap">Sitemap</a>
+                <a href="#settings">Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // MENU DATA
+        const menuData = {
+            dishes: [
+                {
+                    id: 1,
+                    name: "Jollof Rice with Chicken",
+                    description: "Aromatic rice cooked in tomato sauce with tender chicken",
+                    price: "FCFA 2,800",
+                    priceValue: 2800,
+                    image: "https://via.placeholder.com/250x220?text=Jollof+Rice",
+                    badge: "🌶️ Spicy",
+                    category: "dishes"
+                },
+                {
+                    id: 2,
+                    name: "Fufu with Light Soup",
+                    description: "Pounded cassava and plantain served with vegetable soup",
+                    price: "FCFA 2,500",
+                    priceValue: 2500,
+                    image: "https://via.placeholder.com/250x220?text=Fufu",
+                    badge: "Vegetarian",
+                    category: "dishes"
+                },
+                {
+                    id: 3,
+                    name: "Egusi Soup with Pounded Yam",
+                    description: "Traditional melon seed soup with assorted meats and vegetables",
+                    price: "FCFA 3,200",
+                    priceValue: 3200,
+                    image: "https://via.placeholder.com/250x220?text=Egusi",
+                    badge: "Classic",
+                    category: "dishes"
+                },
+                {
+                    id: 4,
+                    name: "Groundnut Soup with Fish",
+                    description: "Rich peanut butter soup with fresh tilapia and vegetables",
+                    price: "FCFA 3,500",
+                    priceValue: 3500,
+                    image: "https://via.placeholder.com/250x220?text=Groundnut",
+                    badge: "Rich",
+                    category: "dishes"
+                },
+                {
+                    id: 5,
+                    name: "Waakye with Meat",
+                    description: "Spiced rice and beans with tender meat and rich gravy",
+                    price: "FCFA 2,900",
+                    priceValue: 2900,
+                    image: "https://via.placeholder.com/250x220?text=Waakye",
+                    badge: "Filling",
+                    category: "dishes"
+                },
+                {
+                    id: 6,
+                    name: "Pap with Beans and Corn",
+                    description: "Creamy corn pudding served with beans and fried dough",
+                    price: "FCFA 2,200",
+                    priceValue: 2200,
+                    image: "https://via.placeholder.com/250x220?text=Pap",
+                    badge: "Breakfast",
+                    category: "dishes"
+                },
+                {
+                    id: 7,
+                    name: "Pepper Stew with Goat Meat",
+                    description: "Tangy pepper sauce with tender goat meat and potatoes",
+                    price: "FCFA 3,800",
+                    priceValue: 3800,
+                    image: "https://via.placeholder.com/250x220?text=Pepper+Stew",
+                    badge: "🌶️ Hot",
+                    category: "dishes"
+                },
+                {
+                    id: 8,
+                    name: "Plantain Fufu with Okra Soup",
+                    description: "Smooth plantain base with slimy okra soup and fish",
+                    price: "FCFA 2,700",
+                    priceValue: 2700,
+                    image: "https://via.placeholder.com/250x220?text=Okra",
+                    badge: "Healthy",
+                    category: "dishes"
+                },
+                {
+                    id: 9,
+                    name: "Shredded Cassava with Beef",
+                    description: "Fried cassava strips served with spiced beef and hot sauce",
+                    price: "FCFA 2,600",
+                    priceValue: 2600,
+                    image: "https://via.placeholder.com/250x220?text=Cassava",
+                    badge: "Crispy",
+                    category: "dishes"
+                },
+                {
+                    id: 10,
+                    name: "Miondo (Plantain Cake)",
+                    description: "Steamed plantain cake with light sauce and protein",
+                    price: "FCFA 1,800",
+                    priceValue: 1800,
+                    image: "https://via.placeholder.com/250x220?text=Miondo",
+                    badge: "Light",
+                    category: "dishes"
+                },
+                {
+                    id: 11,
+                    name: "Ndolé (Cameroon Special)",
+                    description: "Bitter leaves cooked with peanuts, fish and shrimp",
+                    price: "FCFA 3,400",
+                    priceValue: 3400,
+                    image: "https://via.placeholder.com/250x220?text=Ndole",
+                    badge: "Special",
+                    category: "dishes"
+                },
+                {
+                    id: 12,
+                    name: "Afang Soup with Fufu",
+                    description: "Smooth afang greens with waterleaf, meat and fish",
+                    price: "FCFA 3,100",
+                    priceValue: 3100,
+                    image: "https://via.placeholder.com/250x220?text=Afang",
+                    badge: "Premium",
+                    category: "dishes"
+                }
+            ],
+            juices: [
+                {
+                    id: 101,
+                    name: "Fresh Mango Juice",
+                    description: "Pure mango juice from ripe African mangoes",
+                    price: "FCFA 800",
+                    priceValue: 800,
+                    image: "https://via.placeholder.com/250x220?text=Mango",
+                    badge: "🥤 Fresh",
+                    category: "juices"
+                },
+                {
+                    id: 102,
+                    name: "Pineapple Juice",
+                    description: "Refreshing tropical pineapple juice, no sugar added",
+                    price: "FCFA 750",
+                    priceValue: 750,
+                    image: "https://via.placeholder.com/250x220?text=Pineapple",
+                    badge: "Tropical",
+                    category: "juices"
+                },
+                {
+                    id: 103,
+                    name: "Hibiscus (Bissap) Juice",
+                    description: "Traditional tart hibiscus flower juice, naturally refreshing",
+                    price: "FCFA 700",
+                    priceValue: 700,
+                    image: "https://via.placeholder.com/250x220?text=Hibiscus",
+                    badge: "Traditional",
+                    category: "juices"
+                },
+                {
+                    id: 104,
+                    name: "Watermelon Juice",
+                    description: "Cool and hydrating watermelon juice",
+                    price: "FCFA 700",
+                    priceValue: 700,
+                    image: "https://via.placeholder.com/250x220?text=Watermelon",
+                    badge: "Cooling",
+                    category: "juices"
+                },
+                {
+                    id: 105,
+                    name: "Passion Fruit Juice",
+                    description: "Tangy and aromatic passion fruit juice",
+                    price: "FCFA 850",
+                    priceValue: 850,
+                    image: "https://via.placeholder.com/250x220?text=Passion",
+                    badge: "Exotic",
+                    category: "juices"
+                },
+                {
+                    id: 106,
+                    name: "Guava Juice",
+                    description: "Sweet and nutritious juice from fresh guavas",
+                    price: "FCFA 750",
+                    priceValue: 750,
+                    image: "https://via.placeholder.com/250x220?text=Guava",
+                    badge: "Healthy",
+                    category: "juices"
+                },
+                {
+                    id: 107,
+                    name: "Ginger & Lemon Juice",
+                    description: "Spicy ginger mixed with fresh lemon juice",
+                    price: "FCFA 800",
+                    priceValue: 800,
+                    image: "https://via.placeholder.com/250x220?text=Ginger",
+                    badge: "Immune",
+                    category: "juices"
+                },
+                {
+                    id: 108,
+                    name: "Orange Juice",
+                    description: "Fresh squeezed orange juice, pure and natural",
+                    price: "FCFA 700",
+                    priceValue: 700,
+                    image: "https://via.placeholder.com/250x220?text=Orange",
+                    badge: "Natural",
+                    category: "juices"
+                },
+                {
+                    id: 109,
+                    name: "Soursop Juice",
+                    description: "Creamy and sweet soursop (graviola) juice",
+                    price: "FCFA 900",
+                    priceValue: 900,
+                    image: "https://via.placeholder.com/250x220?text=Soursop",
+                    badge: "Creamy",
+                    category: "juices"
+                },
+                {
+                    id: 110,
+                    name: "Baobab Juice",
+                    description: "Nutritious African baobab fruit juice",
+                    price: "FCFA 950",
+                    priceValue: 950,
+                    image: "https://via.placeholder.com/250x220?text=Baobab",
+                    badge: "Superfood",
+                    category: "juices"
+                },
+                {
+                    id: 111,
+                    name: "Coconut Water",
+                    description: "Fresh coconut water, straight from the coconut",
+                    price: "FCFA 600",
+                    priceValue: 600,
+                    image: "https://via.placeholder.com/250x220?text=Coconut",
+                    badge: "Pure",
+                    category: "juices"
+                },
+                {
+                    id: 112,
+                    name: "Moringa Smoothie",
+                    description: "Healthy moringa leaf smoothie with fruits",
+                    price: "FCFA 1,000",
+                    priceValue: 1000,
+                    image: "https://via.placeholder.com/250x220?text=Moringa",
+                    badge: "Super",
+                    category: "juices"
+                }
+            ]
+        };
+
+        let cart = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            displayDishes();
+            displayJuices();
+            loadCartCount();
+            setupNewsletter();
+        });
+
+        // Setup Newsletter
+        function setupNewsletter() {
+            const newsletterBtn = document.querySelector('.newsletter-btn');
+            if(newsletterBtn) {
+                newsletterBtn.addEventListener('click', function() {
+                    const emailInput = document.querySelector('.newsletter-input');
+                    const email = emailInput.value.trim();
+                    
+                    if(email === '') {
+                        alert('Please enter your email address');
+                        return;
+                    }
+                    
+                    if(!isValidEmail(email)) {
+                        alert('Please enter a valid email address');
+                        return;
+                    }
+                    
+                    alert(`✅ Thank you for subscribing! Check your email for exclusive offers.`);
+                    emailInput.value = '';
+                    // TODO: Send email to backend for storage
+                });
+            }
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        // Display Dishes
+        function displayDishes() {
+            const grid = document.getElementById('dishesGrid');
+            grid.innerHTML = '';
+            
+            menuData.dishes.forEach(dish => {
+                grid.appendChild(createCard(dish));
+            });
+        }
+
+        // Display Juices
+        function displayJuices() {
+            const grid = document.getElementById('juicesGrid');
+            grid.innerHTML = '';
+            
+            menuData.juices.forEach(juice => {
+                grid.appendChild(createCard(juice));
+            });
+        }
+
+        // Create Card
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = 'dish-card';
+            card.innerHTML = `
+                <div class="image-container">
+                    <img src="${item.image}" alt="${item.name}">
+                    <span class="badge ${item.category === 'juices' ? 'juice' : ''}">${item.badge}</span>
+                </div>
+                <div class="dish-info">
+                    <div class="dish-name">${item.name}</div>
+                    <div class="dish-description">${item.description}</div>
+                    <div class="dish-footer">
+                        <span class="price">${item.price}</span>
+                        <button class="add-btn" onclick="addToCart(${item.id}, '${item.name}', '${item.price}')">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Add to Cart
+        function addToCart(itemId, itemName, itemPrice) {
+            cart.push({id: itemId, name: itemName, price: itemPrice});
+            loadCartCount();
+            
+            // Show feedback
+            alert(`✅ ${itemName} added to cart!`);
+            console.log('Cart:', cart);
+        }
+
+        // Update Cart Count
+        function loadCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // View Cart
+        function viewCart() {
+            if(cart.length === 0) {
+                alert('Your cart is empty! 🛒');
+                return;
+            }
+            
+            let cartSummary = "🛒 Your Cart:\n\n";
+            cart.forEach((item, index) => {
+                cartSummary += `${index + 1}. ${item.name} - ${item.price}\n`;
+            });
+            
+            alert(cartSummary);
+            console.log('Full Cart:', cart);
+        }
+
+        // Filter Category
+        function filterCategory(category) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if(category === 'all') {
+                displayDishes();
+                displayJuices();
+                document.querySelectorAll('.section-title')[1].style.display = 'block';
+            } else if(category === 'dishes') {
+                displayDishes();
+                document.getElementById('juicesGrid').innerHTML = '';
+                document.querySelectorAll('.section-title')[1].style.display = 'none';
+            } else if(category === 'juices') {
+                document.getElementById('dishesGrid').innerHTML = '';
+                document.querySelectorAll('.section-title')[0].style.display = 'none';
+                displayJuices();
+            }
+        }
+    </script>
+</body>
+</html>

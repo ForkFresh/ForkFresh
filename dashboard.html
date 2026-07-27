@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ForkFresh Meal Subscription</title>
+    <link rel="stylesheet" href="dashboard.css">
+    
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">forkfresh</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active">
+                            <span class="nav-icon">📊</span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#orders" class="nav-link">
+                            <span class="nav-icon">📦</span>
+                            My Orders
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#subscription" class="nav-link">
+                            <span class="nav-icon">🔄</span>
+                            Subscription
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#addresses" class="nav-link">
+                            <span class="nav-icon">📍</span>
+                            Addresses
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#payment" class="nav-link">
+                            <span class="nav-icon">💳</span>
+                            Payment Methods
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#favorites" class="nav-link">
+                            <span class="nav-icon">❤️</span>
+                            Favorites
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            Settings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#logout" class="nav-link" onclick="handleLogout(event)">
+                            <span class="nav-icon">🚪</span>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        
+        <main class="main-content">
+            
+            <div class="header">
+                <div class="welcome-section">
+                    <h1>Welcome back, Pauline 👋</h1>
+                    <p>Here's what's happening today</p>
+                </div>
+                <div class="user-profile">
+                    <span class="user-name">Profile</span>
+                    <div class="user-avatar">P</div>
+                </div>
+            </div>
+
+            
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Upcoming Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Active Subscription</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Delivered Meals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">FCFA 16,000</div>
+                    <div class="stat-label">Wallet Balance</div>
+                </div>
+            </div>
+
+            
+            <div class="recommended-section">
+                <div class="section-header">
+                    <h2>Recommended for you</h2>
+                    <a href="#" class="view-all">View all</a>
+                </div>
+                <div class="meals-grid" id="mealsGrid">
+                    <!-- Meal cards will be populated here -->
+                </div>
+            </div>
+
+            
+            <div class="subscription-banner">
+                <div class="banner-image">
+                    <img src="https://via.placeholder.com/250x180?text=Meal+Plan" alt="Meal Plan">
+                </div>
+                <div class="banner-content">
+                    <h3>Subscribe to a Meal Plan</h3>
+                    <p>Get the best meals delivered to your door weekly. Save money and enjoy fresh, healthy meals every day.</p>
+                    <button class="banner-btn" onclick="viewPlans()">View Plans</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   <script src="dashboard.js"></script>
+</body>
+</html>
